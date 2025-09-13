@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>soloStats123 · ES (Vóleibol)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+<header>
+  <h1>soloStats123 · Español</h1>
+  <button id="installBtn" hidden>Instalar</button>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Equipo</h2>
+    <div class="row">
+      <label>Nombre del equipo:
+        <input id="teamName" placeholder="Colegio IAV">
+      </label>
+      <label>Rival:
+        <input id="opponentName" placeholder="Rival">
+      </label>
+      <label>Set #
+        <input id="setNumber" type="number" min="1" value="1">
+      </label>
+    </div>
+    <div class="row">
+      <label>Jugadores (Nombre · #):
+        <input id="playerName" placeholder="Nombre">
+        <input id="playerNumber" placeholder="#" style="width:80px">
+        <button id="addPlayer">Agregar</button>
+      </label>
+    </div>
+    <div id="players"></div>
+
+    <div class="row">
+      <label>Libero #:
+        <input id="liberoNumber" placeholder="#">
+        <button id="setLibero">Definir Líbero</button>
+      </label>
+      <label>Rotación inicial (6 números separados por coma): 
+        <input id="rotationInput" placeholder="1,2,3,4,5,6">
+        <button id="setRotation">Fijar rotación</button>
+      </label>
+      <button id="whoServes">¿Quién saca?</button>
+    </div>
+
+    <div class="row">
+      <button id="startSet">Iniciar set</button>
+      <button id="endSet">Terminar set</button>
+      <button id="resetAll" class="danger">Reiniciar partido</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Marcador</h2>
+    <div class="score">
+      <div>
+        <h3 id="teamLabel">Equipo</h3>
+        <div class="score-box">
+          <button data-score="team" data-delta="-1">−</button>
+          <span id="teamScore">0</span>
+          <button data-score="team" data-delta="1">+</button>
+        </div>
+      </div>
+      <div>
+        <h3 id="oppLabel">Rival</h3>
+        <div class="score-box">
+          <button data-score="opp" data-delta="-1">−</button>
+          <span id="oppScore">0</span>
+          <button data-score="opp" data-delta="1">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Registro de acciones</h2>
+    <div class="grid">
+      <div class="group">
+        <h3>Defensa y continuidad</h3>
+        <div class="actions">
+          <button data-act="DefA">DefA</button>
+          <button data-act="AtC">AtC</button>
+          <button data-act="BC">BC</button>
+          <button data-act="DFree">DFree</button>
+          <button data-act="2DFree">2DFree</button>
+          <button data-act="3DFree">3DFree</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Ofensivas</h3>
+        <div class="actions">
+          <button data-act="Ace">Ace</button>
+          <button data-act="AtF">AtF</button>
+          <button data-act="Toque">Toque</button>
+          <button data-act="Coloca8">Coloca8</button>
+          <button data-act="Zag">Zag</button>
+          <button data-act="Coloca">Coloca</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Bloqueos</h3>
+        <div class="actions">
+          <button data-act="Block">Block</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Errores</h3>
+        <div class="actions">
+          <button data-act="Err:Saque">Saque</button>
+          <button data-act="Err:Rec">Rec</button>
+          <button data-act="Err:At">At</button>
+          <button data-act="Err:Toque">Toque</button>
+          <button data-act="Err:Armada">Armada</button>
+          <button data-act="Err:Zag">Zag</button>
+          <button data-act="Err:Def">Def</button>
+          <button data-act="Err:Coloca">Coloca</button>
+          <button data-act="Err:DFree">DFree</button>
+          <button data-act="Err:2DFree">2DFree</button>
+          <button data-act="Err:3DFree">3DFree</button>
+          <button data-act="Err:Quien?">¿Quién?</button>
+          <button data-act="Err:FT">FT</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Número de jugadora involucrada:
+        <input id="actionNumber" placeholder="#">
+      </label>
+      <button id="logAction">Registrar acción</button>
+      <button id="undoAction">Deshacer</button>
+    </div>
+
+    <div class="row">
+      <label>Cambio: sale # <input id="subOut" placeholder="#"> entra # <input id="subIn" placeholder="#"></label>
+      <button id="doSub">Registrar cambio</button>
+    </div>
+
+    <details class="panel">
+      <summary>Bitácora</summary>
+      <ul id="log"></ul>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Estadísticas</h2>
+    <div class="row">
+      <button id="exportCSV">Exportar CSV</button>
+      <button id="clearStats">Limpiar estadísticas del set</button>
+    </div>
+    <div id="stats"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Abreviaturas (ES)</h2>
+    <div class="abbrev">
+      <ul>
+        <li><b>DefA</b>: defensa (dig)</li>
+        <li><b>AtC</b>: ataque de continuidad (hit in play)</li>
+        <li><b>BC</b>: bloqueo en juego (block in play)</li>
+        <li><b>DFree</b>: recepción de free ball</li>
+        <li><b>2DFree</b>: segundo toque devuelve</li>
+        <li><b>3DFree</b>: tercer toque devuelve</li>
+        <li><b>Ace</b>: punto directo de saque</li>
+        <li><b>AtF</b>: ataque fuerte (spike)</li>
+        <li><b>Toque</b>: tip</li>
+        <li><b>Coloca8</b>: finta del armador (dump)</li>
+        <li><b>Zag</b>: ataque desde zaguero (down ball)</li>
+        <li><b>Coloca</b>: asistencia (assist)</li>
+        <li><b>Block</b>: bloqueo punto</li>
+        <li><b>Err:…</b>: error de la categoría indicada (ej. Err:Saque)</li>
+        <li><b>Err:FT</b>: falta técnica (toque de red, invasión, doble, etc.)</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>Funciona sin conexión. Datos guardados en este dispositivo.</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
